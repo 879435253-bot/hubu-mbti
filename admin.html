@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台 · 报名汇总 & 一键分组</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero small">
+      <h1>后台 · 数据汇总 & 分组</h1>
+      <p class="subtitle">可导出 CSV，或一键生成 10 人（5 男 5 女）小组</p>
+    </header>
+
+    <main class="card">
+      <div class="admin-actions">
+        <button id="refresh" class="btn">刷新数据</button>
+        <button id="exportCSV" class="btn outline">导出 CSV</button>
+        <button id="makeGroups" class="btn">一键生成小组</button>
+      </div>
+      <div id="stats" class="muted"></div>
+      <div id="tableWrap"></div>
+
+      <h2 style="margin-top:24px">分组结果</h2>
+      <div id="groupsWrap"></div>
+    </main>
+
+    <footer class="footer">
+      <small>数据默认保存在浏览器 LocalStorage。可切换为 Supabase，请见 README。</small>
+    </footer>
+  </div>
+
+  <script src="groups.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

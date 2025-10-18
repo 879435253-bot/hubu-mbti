@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>二维码生成器</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .qr-box { display:flex; gap:16px; align-items:center; }
+    #qrcode { padding:12px; background:#fff; border-radius:12px; }
+    .hint { font-size:12px; color:#666; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero small">
+      <h1>生成二维码</h1>
+      <p class="subtitle">部署完成后，把你的网址贴在下面，一键得到二维码 PNG</p>
+    </header>
+    <main class="card">
+      <div class="field">
+        <label>目标网址（如：https://your-domain.vercel.app）</label>
+        <input id="url" type="url" placeholder="https://…" required>
+      </div>
+      <div class="qr-box">
+        <button id="make" class="btn">生成二维码</button>
+        <a id="download" class="btn outline" download="qrcode.png" style="display:none">下载 PNG</a>
+      </div>
+      <div id="qrcode"></div>
+      <p class="hint">提示：推荐把二维码印在海报/通知单上，便于同学扫码进入测评。</p>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+  <script>
+    const makeBtn = document.getElementById('make');
+    const url = document.getElementById('url');
+    const qrd = document.getElementById('qrcode');
+    const dl = document.getElementById('download');
+    let qr;
+    makeBtn.onclick = () => {
+      qrd.innerHTML='';
+      qr = new QRCode(qrd, { text: url.value.trim(), width: 320, height: 320, correctLevel: QRCode.CorrectLevel.H });
+      setTimeout(()=>{
+        const img = qrd.querySelector('img');
+        if(img){
+          dl.href = img.src;
+          dl.style.display='inline-block';
+        }
+      }, 300);
+    };
+  </script>
+</body>
+</html>

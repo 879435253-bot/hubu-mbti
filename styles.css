@@ -1,0 +1,41 @@
+/* Romantic, cute style */
+:root{
+  --pink:#ffb6c1;
+  --rose:#ff6f91;
+  --lav:#b39ddb;
+  --bg:#fff8fb;
+  --ink:#2e2a2a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'ZCOOL XiaoWei', system-ui, -apple-system, Segoe UI, Roboto, 'PingFang SC', 'Microsoft Yahei', sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px}
+.hero{padding:32px 12px;text-align:center;background:linear-gradient(140deg, rgba(255,182,193,.5), rgba(179,157,219,.4));border-radius:20px;margin-bottom:16px}
+.hero.small{padding:20px 12px}
+.hero h1{margin:0 0 8px;font-size:28px}
+.subtitle{margin:0;color:#6e6a6a}
+.card{background:#fff;border:1px solid #f3dbe3;box-shadow:0 6px 18px rgba(255,182,193,.25);border-radius:16px;padding:20px}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:6px}
+input[type=text], input[type=url]{width:100%;padding:12px 14px;border:1px solid #f0d2dc;border-radius:12px;background:#fff}
+.radios{display:flex;gap:18px}
+.btn{appearance:none;border:none;background:var(--rose);color:#fff;padding:12px 18px;border-radius:999px;cursor:pointer;font-size:16px}
+.btn:hover{opacity:.95}
+.btn:active{transform:translateY(1px)}
+.btn.outline{background:transparent;border:1.5px solid var(--rose);color:var(--rose)}
+.footer{margin-top:18px;text-align:center;color:#8a8686}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
+.hidden{display:none}
+.modal-content{width:min(760px, 96%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0d2dc}
+.icon-btn{background:transparent;border:none;font-size:22px;cursor:pointer}
+#quizArea{padding:10px 16px}
+.q{padding:12px 0;border-bottom:1px dashed #f3e1e7}
+.q h3{margin:0 0 8px;font-size:16px}
+.scale{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.scale label{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#6e6a6a}
+.scale input{accent-color:var(--rose)}
+.muted{color:#797575}
+.table{width:100%;border-collapse:collapse;margin-top:12px}
+.table th,.table td{border-bottom:1px solid #f3e1e7;padding:8px 10px;text-align:left;font-size:14px}
+.actions{display:flex;gap:12px;justify-content:center;margin:14px 0 8px}
+/* Poster text hints in canvas (see poster.js) */
